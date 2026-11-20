@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brojač</title>
+</head>
+<body>
+
+    <h2>Brojač</h2>
+
+    <p id="broj">0</p>
+
+    <button id="plus">+</button>
+    <button id="minus">-</button>
+    <button id="reset">Reset</button>
+
+    <p id="poruka"></p>
+
+    <script>
+        let broj = 0;
+
+        const ispis = document.getElementById("broj");
+        const poruka = document.getElementById("poruka");
+
+        const plus = document.getElementById("plus");
+        const minus = document.getElementById("minus");
+        const reset = document.getElementById("reset");
+
+        plus.addEventListener("click", function () {
+            broj++;
+            ispis.textContent = broj;
+            poruka.textContent = "";
+        });
+
+        minus.addEventListener("click", function () {
+            broj--;
+            ispis.textContent = broj;
+
+            if (broj < 0) {
+                poruka.textContent = "Broj je negativan!";
+            } else {
+                poruka.textContent = "";
+            }
+        });
+
+        reset.addEventListener("click", function () {
+            broj = 0;
+            ispis.textContent = broj;
+            poruka.textContent = "";
+        });
+    </script>
+
+</body>
+</html>

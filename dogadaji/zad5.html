@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semafor</title>
+</head>
+<body>
+
+    <h2>Semafor</h2>
+
+    <p id="stanje">Semafor je isključen.</p>
+
+    <button id="ukljuci">Uključi</button>
+    <button id="iskljuci">Isključi</button>
+
+    <br><br>
+
+    <button id="crvena">Crvena</button>
+    <button id="zuta">Žuta</button>
+    <button id="zelena">Zelena</button>
+
+    <script>
+        const semafor = {
+            boja: "crvena",
+            trajanje: 5,
+            ukljucen: false,
+
+            promijeniBoju: function(novaBoja) {
+                if (this.ukljucen) {
+                    this.boja = novaBoja;
+                    this.prikaziStanje();
+                }
+            },
+
+            ukljuci: function() {
+                this.ukljucen = true;
+                this.prikaziStanje();
+            },
+
+            iskljuci: function() {
+                this.ukljucen = false;
+                this.prikaziStanje();
+            },
+
+            prikaziStanje: function() {
+                const ispis = document.getElementById("stanje");
+
+                if (this.ukljucen) {
+                    ispis.textContent = "Semafor je uključen. Boja: " +
+                    this.boja + ". Trajanje: " + this.trajanje + " sekundi.";
+                } else {
+                    ispis.textContent = "Semafor je isključen.";
+                }
+            }
+        };
+
+        document.getElementById("ukljuci").addEventListener("click", function() {
+            semafor.ukljuci();
+        });
+
+        document.getElementById("iskljuci").addEventListener("click", function() {
+            semafor.iskljuci();
+        });
+
+        document.getElementById("crvena").addEventListener("click", function() {
+            semafor.promijeniBoju("crvena");
+        });
+
+        document.getElementById("zuta").addEventListener("click", function() {
+            semafor.promijeniBoju("žuta");
+        });
+
+        document.getElementById("zelena").addEventListener("click", function() {
+            semafor.promijeniBoju("zelena");
+        });
+
+        semafor.prikaziStanje();
+    </script>
+
+</body>
+</html>

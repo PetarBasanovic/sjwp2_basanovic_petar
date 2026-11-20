@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Listener</title>
+</head>
+<body>
+
+    <h2>Event Listener</h2>
+
+    <button id="gumb">Klikni me</button>
+
+    <p id="ispis">Klikni gumb za poruku.</p>
+
+    <script>
+        const gumb = document.getElementById("gumb");
+        const ispis = document.getElementById("ispis");
+
+        function prikaziPoruku() {
+            ispis.textContent = "Dogodio se klik.";
+        }
+
+        gumb.addEventListener("click", prikaziPoruku);
+
+    </script>
+
+</body>
+</html>

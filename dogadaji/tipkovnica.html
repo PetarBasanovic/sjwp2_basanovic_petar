@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Događaji tipkovnice</title>
+</head>
+<body>
+
+    <h2>Pritisni neku tipku na tipkovnici</h2>
+
+    <p id="ispis">Čekam pritisak tipke...</p>
+
+    <script>
+        const ispis = document.getElementById("ispis");
+
+        document.addEventListener("keydown", function (event) {
+            console.log("Pritisnuta tipka:", event.key);
+            ispis.textContent = "Pritisnuta tipka: " + event.key;
+
+            if (event.key === "Enter") {
+                console.log("Pritisnut je Enter!");
+                ispis.textContent = "Pritisnut je Enter!";
+            }
+        });
+
+        document.addEventListener("keyup", function (event) {
+            console.log("Tipka je otpuštena:", event.key);
+        });
+    </script>
+
+</body>
+</html>

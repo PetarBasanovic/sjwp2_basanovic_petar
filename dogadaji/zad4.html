@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Popis proizvoda</title>
+</head>
+<body>
+
+    <h2>Popis proizvoda</h2>
+
+    <button id="svi">Svi proizvodi</button>
+    <button id="skupi">Skuplji od 50 €</button>
+    <button id="tehnika">Samo tehnika</button>
+
+    <div id="ispis"></div>
+
+    <h3>Nazivi proizvoda:</h3>
+    <p id="nazivi"></p>
+
+    <script>
+        const proizvodi = [
+            { naziv: "Mobitel", cijena: 200, kategorija: "tehnika", stanjeZalihe: 5 },
+            { naziv: "Laptop", cijena: 700, kategorija: "tehnika", stanjeZalihe: 3 },
+            { naziv: "Majica", cijena: 20, kategorija: "odjeca", stanjeZalihe: 10 },
+            { naziv: "Tenisice", cijena: 80, kategorija: "odjeca", stanjeZalihe: 4 },
+            { naziv: "Miš", cijena: 15, kategorija: "tehnika", stanjeZalihe: 8 },
+            { naziv: "Ruksak", cijena: 60, kategorija: "oprema", stanjeZalihe: 6 }
+        ];
+
+        const ispis = document.getElementById("ispis");
+
+        function prikazi(lista) {
+            ispis.innerHTML = "";
+
+            lista.forEach(function(proizvod) {
+                ispis.innerHTML +=
+                    "<p>" + proizvod.naziv +
+                    " - " + proizvod.cijena + " €" +
+                    " - " + proizvod.kategorija +
+                    " - Zaliha: " + proizvod.stanjeZalihe +
+                    "</p>";
+            });
+        }
+
+        // Prikaz svih proizvoda
+        prikazi(proizvodi);
+
+        // Filter - proizvodi skuplji od 50 €
+        document.getElementById("skupi").addEventListener("click", function() {
+            const skupi = proizvodi.filter(function(p) {
+                return p.cijena > 50;
+            });
+
+            prikazi(skupi);
+        });
+
+        // Prikaz samo tehnike
+        document.getElementById("tehnika").addEventListener("click", function() {
+            const tehnika = proizvodi.filter(function(p) {
+                return p.kategorija === "tehnika";
+            });
+
+            prikazi(tehnika);
+        });
+
+        // Prikaz svih proizvoda
+        document.getElementById("svi").addEventListener("click", function() {
+            prikazi(proizvodi);
+        });
+
+        // Map - izrada novog polja naziva
+        const naziviProizvoda = proizvodi.map(function(p) {
+            return p.naziv;
+        });
+
+        document.getElementById("nazivi").textContent =
+            naziviProizvoda.join(", ");
+
+    </script>
+
+</body>
+</html>

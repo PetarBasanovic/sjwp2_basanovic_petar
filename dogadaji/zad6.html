@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evidencija učenika</title>
+</head>
+<body>
+
+    <h2>Evidencija učenika</h2>
+
+    <div id="ispis"></div>
+
+    <h3>Dodaj novu ocjenu</h3>
+
+    <select id="ucenik">
+        <option value="0">Ivan Horvat</option>
+        <option value="1">Marko Marić</option>
+        <option value="2">Ana Kovač</option>
+    </select>
+
+    <input type="number" id="ocjena" placeholder="Unesi ocjenu" min="1" max="5">
+
+    <button id="dodaj">Dodaj ocjenu</button>
+
+    <p id="poruka"></p>
+
+    <script>
+
+        function Ucenik(ime, prezime, razred, ocjene) {
+            this.ime = ime;
+            this.prezime = prezime;
+            this.razred = razred;
+            this.ocjene = ocjene;
+
+            this.izracunajProsjek = function() {
+                let suma = 0;
+
+                this.ocjene.forEach(function(o) {
+                    suma += o;
+                });
+
+                return (suma / this.ocjene.length).toFixed(2);
+            };
+
+            this.dodajOcjenu = function(ocjena) {
+                if (ocjena >= 1 && ocjena <= 5 && Number.isInteger(ocjena)) {
+                    this.ocjene.push(ocjena);
+                    return true;
+                }
+
+                return false;
+            };
+
+            this.prikaziPodatke = function() {
+                return this.ime + " " + this.prezime +
+                    " | Razred: " + this.razred +
+                    " | Ocjene: " + this.ocjene.join(", ") +
+                    " | Prosjek: " + this.izracunajProsjek();
+            };
+        }
+
+        // Stvaranje učenika
+        const ucenici = [
+            new Ucenik("Ivan", "Horvat", "7.A", [4, 5, 3]),
+            new Ucenik("Marko", "Marić", "7.B", [3, 4, 5]),
+            new Ucenik("Ana", "Kovač", "7.A", [5, 5, 4])
+        ];
+
+        const ispis = document.getElementById("ispis");
+        const poruka = document.getElementById("poruka");
+
+        function prikaziUcenike() {
+            ispis.innerHTML = "";
+
+            ucenici.forEach(function(u) {
+                ispis.innerHTML += "<p>" + u.prikaziPodatke() + "</p>";
+            });
+        }
+
+        prikaziUcenike();
+
+        // Dodavanje ocjene
+        document.getElementById("dodaj").addEventListener("click", function() {
+
+            const odabir = Number(document.getElementById("ucenik").value);
+            const ocjena = Number(document.getElementById("ocjena").value);
+
+            if (document.getElementById("ocjena").value === "") {
+                poruka.textContent = "Unesi ocjenu!";
+                return;
+            }
+
+            if (ucenici[odabir].dodajOcjenu(ocjena)) {
+                poruka.textContent = "Ocjena je uspješno dodana!";
+                document.getElementById("ocjena").value = "";
+                prikaziUcenike();
+            } else {
+                poruka.textContent = "Ocjena mora biti od 1 do 5!";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

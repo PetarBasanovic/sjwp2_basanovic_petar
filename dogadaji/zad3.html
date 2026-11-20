@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator</title>
+</head>
+<body>
+
+    <h2>Kalkulator</h2>
+
+    <input type="number" id="broj1" placeholder="Prvi broj">
+    <input type="number" id="broj2" placeholder="Drugi broj">
+
+    <br><br>
+
+    <select id="operacija">
+        <option value="zbroji">Zbrajanje (+)</option>
+        <option value="oduzmi">Oduzimanje (-)</option>
+        <option value="pomnozi">Množenje (*)</option>
+        <option value="podijeli">Dijeljenje (/)</option>
+    </select>
+
+    <button id="izracunaj">Izračunaj</button>
+
+    <p id="rezultat"></p>
+
+    <script>
+        function zbroji(a, b) {
+            return a + b;
+        }
+
+        function oduzmi(a, b) {
+            return a - b;
+        }
+
+        function pomnozi(a, b) {
+            return a * b;
+        }
+
+        function podijeli(a, b) {
+            return a / b;
+        }
+
+        function izvrsi(a, b, operacija) {
+            return operacija(a, b);
+        }
+
+        const gumb = document.getElementById("izracunaj");
+
+        gumb.addEventListener("click", function() {
+
+            const a = Number(document.getElementById("broj1").value);
+            const b = Number(document.getElementById("broj2").value);
+
+            const izbor = document.getElementById("operacija").value;
+            const rezultat = document.getElementById("rezultat");
+
+            if (document.getElementById("broj1").value === "" ||
+                document.getElementById("broj2").value === "") {
+                rezultat.textContent = "Unesi oba broja!";
+                return;
+            }
+
+            if (izbor === "podijeli" && b === 0) {
+                rezultat.textContent = "Nije moguće dijeliti s nulom!";
+                return;
+            }
+
+            let funkcija;
+
+            if (izbor === "zbroji") {
+                funkcija = zbroji;
+            } else if (izbor === "oduzmi") {
+                funkcija = oduzmi;
+            } else if (izbor === "pomnozi") {
+                funkcija = pomnozi;
+            } else {
+                funkcija = podijeli;
+            }
+
+            const r = izvrsi(a, b, funkcija);
+
+            rezultat.textContent = "Rezultat: " + r;
+        });
+    </script>
+
+</body>
+</html>

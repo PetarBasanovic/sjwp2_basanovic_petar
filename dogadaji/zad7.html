@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pogodi broj</title>
+</head>
+<body>
+
+    <h2>Igra: Pogodi broj</h2>
+
+    <p>Pogodi broj od 1 do 100!</p>
+
+    <input type="number" id="unos" placeholder="Upiši broj">
+
+    <button id="provjeri">Provjeri</button>
+    <button id="nova">Nova igra</button>
+
+    <p id="poruka"></p>
+    <p id="pokusaji">Broj pokušaja: 0</p>
+
+    <script>
+
+        let broj = Math.floor(Math.random() * 100) + 1;
+        let pokusaji = 0;
+        let gotovo = false;
+
+        const unos = document.getElementById("unos");
+        const poruka = document.getElementById("poruka");
+        const ispisPokusaja = document.getElementById("pokusaji");
+        const provjeri = document.getElementById("provjeri");
+        const nova = document.getElementById("nova");
+
+        function provjeriBroj() {
+
+            if (gotovo || unos.value === "") {
+                return;
+            }
+
+            const pokusaj = Number(unos.value);
+
+            if (pokusaj < 1 || pokusaj > 100 || !Number.isInteger(pokusaj)) {
+                poruka.textContent = "Unesi cijeli broj od 1 do 100!";
+                return;
+            }
+
+            pokusaji++;
+
+            ispisPokusaja.textContent = "Broj pokušaja: " + pokusaji;
+
+            if (pokusaj < broj) {
+                poruka.textContent = "Zamišljeni broj je veći!";
+            } else if (pokusaj > broj) {
+                poruka.textContent = "Zamišljeni broj je manji!";
+            } else {
+                poruka.textContent = "Bravo! Pogodio si broj!";
+                gotovo = true;
+                unos.disabled = true;
+                provjeri.disabled = true;
+            }
+
+            unos.value = "";
+        }
+
+        // Klik na gumb
+        provjeri.addEventListener("click", provjeriBroj);
+
+        // Pritisak na Enter
+        unos.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                provjeriBroj();
+            }
+        });
+
+        // Nova igra
+        nova.addEventListener("click", function() {
+
+            broj = Math.floor(Math.random() * 100) + 1;
+            pokusaji = 0;
+            gotovo = false;
+
+            unos.value = "";
+            unos.disabled = false;
+            provjeri.disabled = false;
+
+            poruka.textContent = "";
+            ispisPokusaja.textContent = "Broj pokušaja: 0";
+
+        });
+
+    </script>
+
+</body>
+</html>

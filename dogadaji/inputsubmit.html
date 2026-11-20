@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Obrazac</title>
+</head>
+<body>
+
+    <form id="forma">
+        <label>Unesi ime:</label>
+        <input type="text" id="ime">
+
+        <button type="submit">Pošalji</button>
+    </form>
+
+    <script>
+        const polje = document.getElementById("ime");
+        const forma = document.getElementById("forma");
+
+        polje.addEventListener("input", function () {
+            console.log("Trenutačni unos:", polje.value);
+        });
+
+        forma.addEventListener("submit", function (event) {
+            event.preventDefault();
+            alert("Pozdrav, " + polje.value);
+        });
+    </script>
+
+</body>
+</html>

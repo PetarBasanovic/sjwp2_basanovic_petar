@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event objekt</title>
+</head>
+<body>
+
+    <h2>Event objekt</h2>
+
+    <button id="gumb">Klikni me</button>
+
+    <p id="ispis">Pritisni neku tipku ili klikni gumb.</p>
+
+    <script>
+        const gumb = document.getElementById("gumb");
+        const ispis = document.getElementById("ispis");
+
+        document.addEventListener("keydown", function (event) {
+            ispis.innerHTML =
+                "Tipka: " + event.key + "<br>" +
+                "Kod: " + event.code + "<br>" +
+                "Događaj: " + event.type + "<br>" +
+                "Element: " + event.target.tagName;
+        });
+
+        gumb.addEventListener("click", function (event) {
+            ispis.innerHTML =
+                "X koordinata: " + event.clientX + "<br>" +
+                "Y koordinata: " + event.clientY;
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrow funkcije</title>
+</head>
+<body>
+
+    <h2>Primjer Arrow funkcija</h2>
+
+    <button id="gumb">Klikni me</button>
+
+    <p id="ispis">Klikni gumb.</p>
+
+    <script>
+        const gumb = document.getElementById("gumb");
+        const ispis = document.getElementById("ispis");
+
+        // Obična funkcija
+        gumb.addEventListener("click", function () {
+            ispis.textContent = "Klik";
+        });
+
+        // Arrow funkcija
+        gumb.addEventListener("click", () => {
+            ispis.textContent = "Klik!";
+        });
+
+        // Jedna naredba
+        gumb.addEventListener("click", () => ispis.textContent = "Klik!");
+
+    </script>
+
+</body>
+</html>
