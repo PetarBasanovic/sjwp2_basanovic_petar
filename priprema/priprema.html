@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Priprema za ispit iz JavaScripta</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #eeeeee;
+        padding: 20px;
+      }
+
+      section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+
+      #pravokutnik {
+        width: 250px;
+        height: 120px;
+        background: gray;
+        cursor: pointer;
+        margin: 15px 0;
+      }
+
+      #prostor {
+        width: 400px;
+        height: 250px;
+        background: lightgray;
+        position: relative;
+        border: 2px solid black;
+        overflow: hidden;
+      }
+
+      #igrac {
+        width: 30px;
+        height: 30px;
+        background: blue;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      .uredaj {
+        padding: 10px;
+        border: 1px solid gray;
+        margin: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Priprema za ispit iz JavaScripta</h1>
+
+    <!-- 1. ZVUČNA PLOČA -->
+
+    <section>
+      <h2>1. Zvučna ploča</h2>
+
+      <button id="bubanj">Bubanj (A)</button>
+      <button id="zvono">Zvono (B)</button>
+      <button id="pljesak">Pljesak (C)</button>
+      <button id="efekt">Efekt (D)</button>
+
+      <h3 id="pritisnuta">Pritisnuta tipka: ništa</h3>
+
+      <script>
+        let zvukovi = {
+          a: "bubanj",
+          b: "zvono",
+          c: "pljesak",
+          d: "efekt",
+        };
+
+        function pustiZvuk(zvuk) {
+          document.getElementById("pritisnuta").textContent =
+            "Pokrenut zvuk: " + zvuk;
+        }
+
+        document
+          .getElementById("bubanj")
+          .addEventListener("click", function () {
+            pustiZvuk("bubanj");
+          });
+
+        document.getElementById("zvono").addEventListener("click", function () {
+          pustiZvuk("zvono");
+        });
+
+        document
+          .getElementById("pljesak")
+          .addEventListener("click", function () {
+            pustiZvuk("pljesak");
+          });
+
+        document.getElementById("efekt").addEventListener("click", function () {
+          pustiZvuk("efekt");
+        });
+
+        document.addEventListener("keydown", function (event) {
+          let tipka = event.key.toLowerCase();
+
+          document.getElementById("pritisnuta").textContent =
+            "Pritisnuta tipka: " + tipka;
+
+          if (zvukovi[tipka]) {
+            pustiZvuk(zvukovi[tipka]);
+          } else {
+            document.getElementById("pritisnuta").textContent =
+              "Nema zvuka za tu tipku";
+          }
+        });
+      </script>
+    </section>
+
+    <!-- 2. REAKCIJA NA BOJU -->
+
+    <section>
+      <h2>2. Reakcija na boju</h2>
+
+      <button id="pokreniIgru">Pokreni igru</button>
+
+      <div id="pravokutnik"></div>
+
+      <h3 id="rezultatReakcije">Vrijeme reakcije: -</h3>
+      <h3 id="najbolje">Najbolje vrijeme: -</h3>
+      <p id="poruka"></p>
+
+      <script>
+        let pocetak;
+        let aktivnaIgra = false;
+        let cekanje = false;
+        let timer;
+        let najboljeVrijeme = Infinity;
+
+        let pravokutnik = document.getElementById("pravokutnik");
+
+        document
+          .getElementById("pokreniIgru")
+          .addEventListener("click", function () {
+            if (aktivnaIgra || cekanje) {
+              return;
+            }
+
+            cekanje = true;
+
+            pravokutnik.style.backgroundColor = "gray";
+
+            document.getElementById("poruka").textContent =
+              "Pričekaj da se boja promijeni...";
+
+            let vrijeme = Math.random() * 3000 + 2000;
+
+            timer = setTimeout(function () {
+              pravokutnik.style.backgroundColor = "green";
+
+              pocetak = Date.now();
+
+              cekanje = false;
+              aktivnaIgra = true;
+
+              document.getElementById("poruka").textContent = "KLIKNI!";
+            }, vrijeme);
+          });
+
+        pravokutnik.addEventListener("click", function () {
+          if (cekanje) {
+            clearTimeout(timer);
+            cekanje = false;
+
+            document.getElementById("poruka").textContent = "Prerano!";
+
+            pravokutnik.style.backgroundColor = "gray";
+          } else if (aktivnaIgra) {
+            let kraj = Date.now();
+
+            let rezultat = kraj - pocetak;
+
+            aktivnaIgra = false;
+
+            document.getElementById("rezultatReakcije").textContent =
+              "Vrijeme reakcije: " + rezultat + " ms";
+
+            if (rezultat < najboljeVrijeme) {
+              najboljeVrijeme = rezultat;
+
+              document.getElementById("najbolje").textContent =
+                "Najbolje vrijeme: " + najboljeVrijeme + " ms";
+            }
+
+            document.getElementById("poruka").textContent = "Bravo!";
+
+            pravokutnik.style.backgroundColor = "gray";
+          }
+        });
+      </script>
+    </section>
+
+    <!-- 3. KVIZ -->
+
+    <section>
+      <h2>3. Kviz</h2>
+
+      <h3 id="pitanje"></h3>
+
+      <div id="odgovori"></div>
+
+      <h3 id="rezultatKviza"></h3>
+
+      <script>
+        let pitanja = [
+          {
+            pitanje: "Koji je programski jezik za web?",
+            odgovori: ["HTML", "JavaScript", "CSS"],
+            tocno: 1,
+          },
+
+          {
+            pitanje: "Što radi getElementById()?",
+            odgovori: ["Dohvaća element", "Briše element", "Stvara objekt"],
+            tocno: 0,
+          },
+
+          {
+            pitanje: "Koliko je 1000 ms?",
+            odgovori: ["10 sekundi", "1 sekunda", "100 sekundi"],
+            tocno: 1,
+          },
+
+          {
+            pitanje: "Što radi setTimeout()?",
+            odgovori: ["Odgađa funkciju", "Briše funkciju", "Mijenja boju"],
+            tocno: 0,
+          },
+
+          {
+            pitanje: "Što označava this?",
+            odgovori: ["HTML", "Trenutni objekt", "Tipku"],
+            tocno: 1,
+          },
+        ];
+
+        let trenutni = 0;
+        let bodovi = 0;
+        let odgovoreno = false;
+        let timerKviz;
+
+        function prikaziPitanje() {
+          odgovoreno = false;
+
+          if (trenutni >= pitanja.length) {
+            document.getElementById("pitanje").textContent = "Kviz završen!";
+
+            document.getElementById("odgovori").innerHTML = "";
+
+            document.getElementById("rezultatKviza").textContent =
+              "Točnih odgovora: " + bodovi + " / 5";
+
+            return;
+          }
+
+          let p = pitanja[trenutni];
+
+          document.getElementById("pitanje").textContent = p.pitanje;
+
+          let html = "";
+
+          for (let i = 0; i < p.odgovori.length; i++) {
+            html += `<button onclick="provjeri(${i})">
+                    ${p.odgovori[i]}
+                 </button>`;
+          }
+
+          document.getElementById("odgovori").innerHTML = html;
+
+          document.getElementById("rezultatKviza").textContent =
+            "Vrijeme: 10 sekundi";
+
+          clearTimeout(timerKviz);
+
+          timerKviz = setTimeout(function () {
+            if (!odgovoreno) {
+              odgovoreno = true;
+
+              document.getElementById("rezultatKviza").textContent =
+                "Vrijeme je isteklo!";
+
+              setTimeout(function () {
+                trenutni++;
+                prikaziPitanje();
+              }, 2000);
+            }
+          }, 10000);
+        }
+
+        function provjeri(odgovor) {
+          if (odgovoreno) return;
+
+          odgovoreno = true;
+
+          clearTimeout(timerKviz);
+
+          if (odgovor === pitanja[trenutni].tocno) {
+            bodovi++;
+
+            document.getElementById("rezultatKviza").textContent =
+              "Točan odgovor!";
+          } else {
+            document.getElementById("rezultatKviza").textContent =
+              "Netočan odgovor!";
+          }
+
+          setTimeout(function () {
+            trenutni++;
+            prikaziPitanje();
+          }, 2000);
+        }
+
+        prikaziPitanje();
+      </script>
+    </section>
+
+    <!-- 4. TERMOSTAT -->
+
+    <section>
+      <h2>4. Digitalni termostat</h2>
+
+      <h3 id="stanjeTermostata"></h3>
+
+      <button id="ukljuci">Uključi</button>
+      <button id="iskljuci">Isključi</button>
+      <button id="povecaj">Povećaj temperaturu</button>
+      <button id="smanji">Smanji temperaturu</button>
+
+      <script>
+        let termostat = {
+          temperatura: 20,
+          zadanaTemperatura: 22,
+          ukljucen: false,
+
+          ukljuci: function () {
+            this.ukljucen = true;
+          },
+
+          iskljuci: function () {
+            this.ukljucen = false;
+          },
+
+          povecaj: function () {
+            if (this.ukljucen) {
+              this.zadanaTemperatura++;
+            }
+          },
+
+          smanji: function () {
+            if (this.ukljucen) {
+              this.zadanaTemperatura--;
+            }
+          },
+
+          prikaziStanje: function () {
+            let tekst =
+              "Termostat: " +
+              (this.ukljucen ? "uključen" : "isključen") +
+              "<br>Trenutna temperatura: " +
+              this.temperatura +
+              " °C" +
+              "<br>Zadana temperatura: " +
+              this.zadanaTemperatura +
+              " °C";
+
+            if (this.ukljucen && this.zadanaTemperatura > this.temperatura) {
+              tekst += "<br>Grijanje uključeno";
+            }
+
+            return tekst;
+          },
+        };
+
+        function osvjeziTermostat() {
+          document.getElementById("stanjeTermostata").innerHTML =
+            termostat.prikaziStanje();
+        }
+
+        document
+          .getElementById("ukljuci")
+          .addEventListener("click", function () {
+            termostat.ukljuci();
+            osvjeziTermostat();
+          });
+
+        document
+          .getElementById("iskljuci")
+          .addEventListener("click", function () {
+            termostat.iskljuci();
+            osvjeziTermostat();
+          });
+
+        document
+          .getElementById("povecaj")
+          .addEventListener("click", function () {
+            termostat.povecaj();
+            osvjeziTermostat();
+          });
+
+        document
+          .getElementById("smanji")
+          .addEventListener("click", function () {
+            termostat.smanji();
+            osvjeziTermostat();
+          });
+
+        osvjeziTermostat();
+      </script>
+    </section>
+
+    <!-- 5. UREĐAJI -->
+
+    <section>
+      <h2>5. Evidencija uređaja</h2>
+
+      <div id="uredaji"></div>
+
+      <button id="samoNeispravni">Prikaži samo neispravne</button>
+
+      <button id="sviUredaji">Prikaži sve</button>
+
+      <script>
+        function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+          this.naziv = naziv;
+          this.proizvodac = proizvodac;
+          this.godinaProizvodnje = godinaProizvodnje;
+          this.ispravan = ispravan;
+
+          this.prikaziPodatke = function () {
+            return (
+              this.naziv +
+              " - " +
+              this.proizvodac +
+              " - " +
+              this.godinaProizvodnje +
+              " - " +
+              (this.ispravan ? "Ispravan" : "Neispravan")
+            );
+          };
+
+          this.promijeniStanje = function () {
+            this.ispravan = !this.ispravan;
+          };
+        }
+
+        let listaUredaja = [
+          new Uredaj("Laptop", "HP", 2022, true),
+          new Uredaj("Mobitel", "Samsung", 2023, false),
+          new Uredaj("Tablet", "Apple", 2021, true),
+          new Uredaj("Monitor", "LG", 2020, false),
+        ];
+
+        function prikaziUredaje(samoNeispravni = false) {
+          let html = "";
+
+          for (let i = 0; i < listaUredaja.length; i++) {
+            if (samoNeispravni && listaUredaja[i].ispravan) {
+              continue;
+            }
+
+            html += `
+        <div class="uredaj">
+
+        <p>${listaUredaja[i].prikaziPodatke()}</p>
+
+        <button onclick="promijeniUredaj(${i})">
+        Promijeni stanje
+        </button>
+
+        </div>
+        `;
+          }
+
+          document.getElementById("uredaji").innerHTML = html;
+        }
+
+        function promijeniUredaj(index) {
+          listaUredaja[index].promijeniStanje();
+
+          prikaziUredaje();
+        }
+
+        document
+          .getElementById("samoNeispravni")
+          .addEventListener("click", function () {
+            prikaziUredaje(true);
+          });
+
+        document
+          .getElementById("sviUredaji")
+          .addEventListener("click", function () {
+            prikaziUredaje();
+          });
+
+        prikaziUredaje();
+      </script>
+    </section>
+
+    <!-- 6. IGRAČ -->
+
+    <section>
+      <h2>6. Mini igra – upravljanje likom</h2>
+
+      <p>Koristi strelice ili W, A, S, D za pomicanje.</p>
+
+      <div id="prostor">
+        <div id="igrac"></div>
+      </div>
+
+      <button id="reset">Reset</button>
+
+      <script>
+        let igrac = {
+          x: 0,
+          y: 0,
+          brzina: 10,
+          boja: "blue",
+
+          pomakniLijevo: function () {
+            this.x -= this.brzina;
+          },
+
+          pomakniDesno: function () {
+            this.x += this.brzina;
+          },
+
+          pomakniGore: function () {
+            this.y -= this.brzina;
+          },
+
+          pomakniDolje: function () {
+            this.y += this.brzina;
+          },
+        };
+
+        function prikaziIgraca() {
+          igrac.x = Math.max(0, Math.min(370, igrac.x));
+          igrac.y = Math.max(0, Math.min(220, igrac.y));
+
+          document.getElementById("igrac").style.left = igrac.x + "px";
+
+          document.getElementById("igrac").style.top = igrac.y + "px";
+        }
+
+        document.addEventListener("keydown", function (event) {
+          let tipka = event.key.toLowerCase();
+
+          if (tipka === "arrowleft" || tipka === "a") {
+            igrac.pomakniLijevo();
+          } else if (tipka === "arrowright" || tipka === "d") {
+            igrac.pomakniDesno();
+          } else if (tipka === "arrowup" || tipka === "w") {
+            igrac.pomakniGore();
+          } else if (tipka === "arrowdown" || tipka === "s") {
+            igrac.pomakniDolje();
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+
+          prikaziIgraca();
+        });
+
+        document.getElementById("reset").addEventListener("click", function () {
+          igrac.x = 0;
+          igrac.y = 0;
+
+          prikaziIgraca();
+        });
+
+        prikaziIgraca();
+      </script>
+    </section>
+  </body>
+</html>
