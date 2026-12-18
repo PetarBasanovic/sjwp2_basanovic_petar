@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator popusta</title>
+</head>
+<body>
+
+    <h1>Kalkulator popusta</h1>
+
+    <label for="cijena">Cijena proizvoda (€):</label>
+    <input type="text" id="cijena">
+
+    <br><br>
+
+    <label for="popust">Postotak popusta (%):</label>
+    <input type="text" id="popust">
+
+    <br><br>
+
+    <button id="izracunaj">Izračunaj</button>
+
+    <p id="rezultat"></p>
+
+    <script>
+        
+        let cijena = document.getElementById("cijena");
+        let popust = document.getElementById("popust");
+        let gumb = document.getElementById("izracunaj");
+        let rezultat = document.getElementById("rezultat");
+
+        
+        gumb.addEventListener("click", function() {
+
+            let cijenaProizvoda = parseFloat(cijena.value);
+            let postotakPopusta = parseFloat(popust.value);
+
+            
+            if (
+                cijena.value.trim() === "" ||
+                popust.value.trim() === "" ||
+                !Number.isFinite(cijenaProizvoda) ||
+                !Number.isFinite(postotakPopusta) ||
+                cijenaProizvoda < 0 ||
+                postotakPopusta < 0 ||
+                postotakPopusta > 100
+            ) {
+                rezultat.textContent = "popust nemoze biti tolki";
+            } else {
+
+                
+                let novaCijena = cijenaProizvoda -
+                    (cijenaProizvoda * postotakPopusta / 100);
+
+                rezultat.textContent =
+                    "Cijena nakon popusta: " +
+                    novaCijena.toFixed(2) + " €";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

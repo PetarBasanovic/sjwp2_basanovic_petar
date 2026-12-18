@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Promjena veličine teksta</title>
+</head>
+<body>
+
+    <h1>Promjena veličine teksta</h1>
+
+    <p id="tekst" style="font-size: 16px;">
+        proizvoljan tekst
+    </p>
+
+    
+
+    <button id="povecaj">Povećaj</button>
+    <button id="smanji">Smanji</button>
+    <button id="vrati">Vrati početnu veličinu</button>
+
+    <script>
+        const tekst = document.getElementById("tekst");
+        const povecaj = document.getElementById("povecaj");
+        const smanji = document.getElementById("smanji");
+        const vrati = document.getElementById("vrati");
+
+        let velicina = 16;
+
+        povecaj.addEventListener("click", function() {
+            velicina += 2;
+            tekst.style.fontSize = velicina + "px";
+        });
+
+        smanji.addEventListener("click", function() {
+            if (velicina > 10) {
+                velicina -= 2;
+                tekst.style.fontSize = velicina + "px";
+            }
+        });
+
+        vrati.addEventListener("click", function() {
+            velicina = 16;
+            tekst.style.fontSize = velicina + "px";
+        });
+    </script>
+
+</body>
+</html>
